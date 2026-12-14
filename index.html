@@ -13,7 +13,7 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-E77MD8ND07', { debug_mode: true });
+gtag('config', 'G-E77MD8ND07');
 </script>
 
 <style>
@@ -271,7 +271,7 @@ h1 {
         <!-- APP STORE -->
         <a class="store-button app-store"
            href="https://apps.apple.com/id/app/uangme-pinjaman-uang-daring/id1461448269"
-           onclick="trackStoreClick(event, 'app_store')">
+           data-ga4-store="app_store">
 
             <svg class="store-icon"
                  viewBox="0 0 24 24"
@@ -289,7 +289,7 @@ h1 {
         <!-- GOOGLE PLAY -->
         <a class="store-button google-play"
            href="https://play.google.com/store/apps/details?id=com.cmcm.uangme"
-           onclick="trackStoreClick(event, 'google_play')">
+           data-ga4-store="google_play">
 
             <svg class="store-icon"
                  viewBox="0 0 24 24"
@@ -315,7 +315,7 @@ h1 {
            href="https://wa.me/628567555005?text=Halo%2C%20saya%20tertarik%20dengan%20UangMe%20dari%20campaign%20Sanly.%20Boleh%20dibantu%20info%20lebih%20lanjut%3F"
            target="_blank"
            rel="noopener"
-           onclick="trackWhatsAppClick(event)">
+           data-ga4-action="whatsapp_followup">
             <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.57 0 .24 5.33.24 11.88c0 2.1.55 4.15 1.6 5.96L.14 24l6.31-1.65a11.87 11.87 0 0 0 5.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.49-8.43ZM12.13 21.78h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.01 2.91 9.85 9.85 0 0 1 2.9 7c0 5.47-4.45 9.91-9.91 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
             </svg>
@@ -331,53 +331,64 @@ h1 {
 </div>
 
 <script>
-function trackWhatsAppClick(event) {
-    if (typeof gtag === "function") {
-        gtag('event', 'whatsapp_followup_click', {
-            campaign_name: 'sanly_december_2026',
-            campaign_source: 'sanly',
-            campaign_medium: 'influencer',
-            destination: 'whatsapp',
-            transport_type: 'beacon'
-        });
-    }
-}
-
-function trackStoreClick(event, store) {
-    // Simpan URL tujuan supaya tombol tetap menuju store yang sesuai.
-    var link = event.currentTarget;
-    var destinationUrl = link.href;
-
-    // Jika GA4 belum tersedia, jangan tahan pengunjung: langsung lanjut ke store.
-    if (typeof gtag !== "function") {
-        return true;
-    }
-
-    // Tahan navigasi sebentar agar event tracking sempat dikirim.
-    event.preventDefault();
-
-    var navigated = false;
-    function continueToStore() {
-        if (navigated) return;
-        navigated = true;
-        window.location.href = destinationUrl;
-    }
-
-    gtag('event', 'store_click', {
+(function () {
+    // GA4 event tracking for Sanly campaign CTA buttons.
+    // Use listeners (not inline onclick) and send event before store navigation.
+    var campaignParams = {
         campaign_name: 'sanly_december_2026',
         campaign_source: 'sanly',
-        campaign_medium: 'influencer',
-        destination_store: store,
-        link_url: destinationUrl,
-        transport_type: 'beacon',
-        event_callback: continueToStore
+        campaign_medium: 'influencer'
+    };
+
+    function sendGA4Event(eventName, params, callback) {
+        if (typeof window.gtag !== 'function') {
+            if (typeof callback === 'function') callback();
+            return;
+        }
+        var payload = Object.assign({}, campaignParams, params || {}, {
+            transport_type: 'beacon'
+        });
+        if (typeof callback === 'function') payload.event_callback = callback;
+        window.gtag('event', eventName, payload);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var storeLinks = document.querySelectorAll('a[data-ga4-store]');
+        storeLinks.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                var store = link.getAttribute('data-ga4-store');
+                var destinationUrl = link.href;
+                var proceeded = false;
+
+                function proceedToStore() {
+                    if (proceeded) return;
+                    proceeded = true;
+                    window.location.assign(destinationUrl);
+                }
+
+                sendGA4Event('store_click', {
+                    destination_store: store,
+                    link_url: destinationUrl
+                }, proceedToStore);
+
+                // Safety fallback: never leave the user stuck on the landing page.
+                window.setTimeout(proceedToStore, 1200);
+            });
+        });
+
+        var whatsappLink = document.querySelector('a[data-ga4-action="whatsapp_followup"]');
+        if (whatsappLink) {
+            whatsappLink.addEventListener('click', function () {
+                // Keep the normal target=_blank WhatsApp behavior; beacon transports the event.
+                sendGA4Event('whatsapp_followup_click', {
+                    destination: 'whatsapp',
+                    link_url: whatsappLink.href
+                });
+            });
+        }
     });
-
-    // Fallback jika callback GA4 tidak terpanggil.
-    setTimeout(continueToStore, 800);
-
-    return false;
-}
+})();
 </script>
 
 </body>
