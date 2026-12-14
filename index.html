@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,147 +6,204 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Download UangMe — Campaign Sanly</title>
-<meta name="description" content="Download aplikasi UangMe sekarang.">
+<meta name="description" content="Download aplikasi UangMe dan mulai perjalanan finansial Anda.">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E77MD8ND07"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-E77MD8ND07');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E77MD8ND07');
 </script>
 
 <style>
+:root {
+  --navy: #102d50;
+  --blue: #1e4778;
+  --green: #16b89a;
+  --text: #17253b;
+  --muted: #718096;
+  --bg: #f3f7fb;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Arial, sans-serif;
-    background: linear-gradient(145deg, #eaf3ff, #ffffff, #e4efff);
-    color: #172b4d;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #d9f5ed 0, transparent 35%),
+    radial-gradient(circle at 90% 90%, #dce9fa 0, transparent 35%),
+    var(--bg);
 }
 
 .container {
-    width: 100%;
-    max-width: 460px;
-    text-align: center;
-}
-
-.logo-wrapper {
-    margin-bottom: 30px;
-}
-
-.logo {
-    width: 270px;
-    max-width: 90%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
+  width: 100%;
+  max-width: 460px;
 }
 
 .card {
-    background: rgba(255,255,255,0.95);
-    padding: 34px 26px;
-    border-radius: 28px;
-    box-shadow: 0 18px 50px rgba(23,54,93,0.12);
-    border: 1px solid rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(220,230,240,0.9);
+  border-radius: 28px;
+  padding: 36px 28px;
+  box-shadow: 0 24px 70px rgba(16,45,80,0.10);
+  text-align: center;
+}
+
+/* UangMe branding */
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #16b89a, #0e9d83);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 7px 18px rgba(22,184,154,0.25);
+}
+
+.brand-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.brand-name {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--navy);
+}
+
+.brand-name span {
+  color: var(--green);
+}
+
+.tag {
+  display: inline-block;
+  background: #e7f8f3;
+  color: #07977d;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  margin-bottom: 16px;
 }
 
 h1 {
-    font-size: 28px;
-    font-weight: 750;
-    letter-spacing: -0.8px;
-    margin-bottom: 12px;
-    color: #17365d;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+  color: var(--navy);
 }
 
-.subtitle {
-    font-size: 15px;
-    color: #64748b;
-    line-height: 1.7;
-    margin-bottom: 28px;
+.description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 28px;
 }
 
+/* Store buttons */
 .store-button {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    padding: 17px 20px;
-    margin-bottom: 14px;
-    border-radius: 16px;
-    text-decoration: none;
-    text-align: left;
-    transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+  padding: 15px 18px;
+  margin: 13px 0;
+  width: 100%;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .store-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(23,54,93,0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(16,45,80,0.15);
 }
 
-.app-store {
-    background: #17365d;
-    color: #ffffff;
+.store-button:active {
+  transform: scale(0.98);
 }
 
-.google-play {
-    background: #ffffff;
-    color: #17365d;
-    border: 1.5px solid #dbe5f2;
+.apple-button {
+  background: #111827;
+  color: white;
+}
+
+.google-button {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1.5px solid #dce5ef;
 }
 
 .store-icon {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
 }
 
 .store-text {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
-.store-title {
-    font-size: 16px;
-    font-weight: 700;
+.store-label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
-.store-subtitle {
-    font-size: 12px;
-    margin-top: 4px;
-    opacity: 0.75;
+.store-name {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .footer {
-    margin-top: 24px;
-    font-size: 12px;
-    color: #94a3b8;
-    line-height: 1.6;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #9aa6b5;
+  line-height: 1.6;
 }
 
-@media (max-width: 480px) {
-    .card {
-        padding: 30px 20px;
-    }
+.footer strong {
+  color: #718096;
+}
 
-    h1 {
-        font-size: 24px;
-    }
+@media (max-width: 400px) {
+  .card {
+    padding: 30px 20px;
+  }
 
-    .logo {
-        width: 230px;
-    }
+  h1 {
+    font-size: 26px;
+  }
+
+  .store-name {
+    font-size: 14px;
+  }
 }
 </style>
 </head>
@@ -153,88 +211,136 @@ h1 {
 <body>
 
 <div class="container">
+  <div class="card">
 
-    <!-- LOGO UANGME ORIGINAL EMBEDDED -->
-    <div class="logo-wrapper">
-        <img
-            class="logo"
-            alt="UangMe"
-            src="data:image/webp;base64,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"
-        >
+    <!-- UangMe Logo -->
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M10 9V21C10 28 14 31 20 31C26 31 30 28 30 21V9"
+                stroke="white"
+                stroke-width="5"
+                stroke-linecap="round"/>
+          <path d="M26 10L30 5L34 10"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">Uang<span>Me</span></div>
     </div>
 
-    <div class="card">
+    <div class="tag">FINANCIAL SOLUTION</div>
 
-        <h1>Download UangMe</h1>
+    <h1>Download<br>Aplikasi UangMe</h1>
 
-        <p class="subtitle">
-            Mulai pengalaman pendanaan Anda bersama UangMe.
-            Pilih store sesuai perangkat yang Anda gunakan.
-        </p>
+    <p class="description">
+      Nikmati kemudahan layanan finansial langsung dari smartphone Anda.
+      Pilih store sesuai perangkat untuk mulai menggunakan UangMe.
+    </p>
 
-        <!-- APP STORE -->
-        <a class="store-button app-store"
-           href="https://apps.apple.com/id/app/uangme-pinjaman-uang-daring/id1461448269"
-           onclick="trackStoreClick('app_store')">
+    <!-- App Store Button -->
+    <a class="store-button apple-button"
+       id="iosButton"
+       href="https://apps.apple.com/id/app/uangme-pinjaman-uang-daring/id1461448269">
 
-            <svg class="store-icon"
-                 viewBox="0 0 24 24"
-                 fill="white"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path d="M16.37 12.2c.02 2.05 1.8 2.73 1.82 2.74-.01.05-.28.96-.92 1.9-.55.8-1.12 1.59-2.02 1.61-.88.02-1.16-.52-2.17-.52-1.01 0-1.32.5-2.15.54-.86.03-1.52-.87-2.07-1.66-1.13-1.63-1.99-4.6-.83-6.6.58-.99 1.61-1.62 2.73-1.64.85-.02 1.65.58 2.17.58.52 0 1.5-.72 2.53-.61.43.02 1.64.17 2.42 1.3-.06.04-1.44.84-1.43 2.36zM14.7 6.92c.46-.56.77-1.34.68-2.12-.66.03-1.46.44-1.93 1-.42.49-.79 1.28-.69 2.04.73.06 1.48-.37 1.94-.92z"/>
-            </svg>
+      <svg class="store-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M16.7 12.8c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-.9 2.7-2.1.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.2-.9-2.2-3.7zM14.4 6.5c.6-.7 1-1.7.9-2.7-.9.1-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2z"/>
+      </svg>
 
-            <span class="store-text">
-                <span class="store-title">Download di App Store</span>
-                <span class="store-subtitle">Untuk iPhone & iOS</span>
-            </span>
-        </a>
+      <div class="store-text">
+        <span class="store-label">Download on the</span>
+        <span class="store-name">App Store</span>
+      </div>
+    </a>
 
-        <!-- GOOGLE PLAY -->
-        <a class="store-button google-play"
-           href="https://play.google.com/store/apps/details?id=com.cmcm.uangme"
-           onclick="trackStoreClick('google_play')">
+    <!-- Google Play Button -->
+    <a class="store-button google-button"
+       id="androidButton"
+       href="https://play.google.com/store/apps/details?id=com.cmcm.uangme">
 
-            <svg class="store-icon"
-                 viewBox="0 0 24 24"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path fill="#34A853"
-                      d="M2.5 2.2C2.2 2.6 2 3.1 2 3.7v16.6c0 .6.2 1.1.5 1.5L12 12 2.5 2.2z"/>
-                <path fill="#4285F4"
-                      d="M2.5 2.2L14 9.3l-2 2.7L2.5 2.2z"/>
-                <path fill="#FBBC04"
-                      d="M12 12l2 2.7-11.5 7.1L12 12z"/>
-                <path fill="#EA4335"
-                      d="M14 9.3l6.1 3.7c.9.5.9 1.5 0 2L14 18.7 12 12l2-2.7z"/>
-            </svg>
+      <svg class="store-icon" viewBox="0 0 24 24">
+        <path d="M3 2.5L14.5 12L3 21.5Z" fill="#00C853"/>
+        <path d="M3 2.5L17 9.5L14.5 12Z" fill="#00B0FF"/>
+        <path d="M14.5 12L17 14.5L3 21.5Z" fill="#FFCA28"/>
+        <path d="M17 9.5L21 11.5C22 12 22 12.8 21 13.3L17 14.5L14.5 12Z" fill="#FF5252"/>
+      </svg>
 
-            <span class="store-text">
-                <span class="store-title">Download di Google Play</span>
-                <span class="store-subtitle">Untuk perangkat Android</span>
-            </span>
-        </a>
-
-    </div>
+      <div class="store-text">
+        <span class="store-label">GET IT ON</span>
+        <span class="store-name">Google Play</span>
+      </div>
+    </a>
 
     <div class="footer">
-        Campaign Sanly · UangMe<br>
-        © 2026 UangMe
+      <strong>UangMe</strong> — Solusi finansial dalam genggaman.<br>
+      Campaign Sanly · December 2026
     </div>
 
+  </div>
 </div>
 
 <script>
-function trackStoreClick(store) {
-    if (typeof gtag === "function") {
-        gtag('event', 'sanly_store_redirect', {
-            campaign_name: 'sanly_december_2026',
-            destination_store: store,
-            transport_type: 'beacon'
-        });
+(function () {
+  const ios = "https://apps.apple.com/id/app/uangme-pinjaman-uang-daring/id1461448269";
+  const android = "https://play.google.com/store/apps/details?id=com.cmcm.uangme";
+
+  const ua = navigator.userAgent || navigator.vendor || "";
+  const isAndroid = /android/i.test(ua);
+  const isIOS = /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  let redirecting = false;
+
+  function sendRedirectEvent(destination, store) {
+    if (redirecting) return;
+    redirecting = true;
+
+    let completed = false;
+
+    function goToStore() {
+      if (completed) return;
+      completed = true;
+      window.location.href = destination;
     }
-}
+
+    if (typeof gtag === "function") {
+      gtag("event", "sanly_store_redirect", {
+        campaign_name: "sanly_december_2026",
+        destination_store: store,
+        transport_type: "beacon",
+        event_callback: goToStore
+      });
+    }
+
+    // Fallback if GA callback does not execute.
+    window.setTimeout(goToStore, 1800);
+  }
+
+  // Automatic redirect on mobile
+  if (isAndroid) {
+    window.setTimeout(function () {
+      sendRedirectEvent(android, "google_play");
+    }, 1000);
+  } else if (isIOS) {
+    window.setTimeout(function () {
+      sendRedirectEvent(ios, "app_store");
+    }, 1000);
+  }
+
+  // Manual button tracking
+  document.getElementById("iosButton").addEventListener("click", function (e) {
+    e.preventDefault();
+    sendRedirectEvent(ios, "app_store");
+  });
+
+  document.getElementById("androidButton").addEventListener("click", function (e) {
+    e.preventDefault();
+    sendRedirectEvent(android, "google_play");
+  });
+})();
 </script>
 
 </body>
 </html>
-Logo sekarang tertanam di kode, bro. Tidak perlu file PNG/WebP tambahan.
