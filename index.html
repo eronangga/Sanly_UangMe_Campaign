@@ -332,62 +332,65 @@ h1 {
 
 <script>
 (function () {
-    // GA4 event tracking for Sanly campaign CTA buttons.
-    // Use listeners (not inline onclick) and send event before store navigation.
+    // GA4 tracking for all campaign CTAs. Listener is installed immediately.
     var campaignParams = {
         campaign_name: 'sanly_december_2026',
         campaign_source: 'sanly',
         campaign_medium: 'influencer'
     };
 
-    function sendGA4Event(eventName, params, callback) {
+    function trackEvent(eventName, params, callback) {
         if (typeof window.gtag !== 'function') {
+            console.warn('[GA4] gtag belum tersedia untuk event:', eventName);
             if (typeof callback === 'function') callback();
-            return;
+            return false;
         }
         var payload = Object.assign({}, campaignParams, params || {}, {
             transport_type: 'beacon'
         });
         if (typeof callback === 'function') payload.event_callback = callback;
         window.gtag('event', eventName, payload);
+        console.log('[GA4] Event dikirim:', eventName, params || {});
+        return true;
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var storeLinks = document.querySelectorAll('a[data-ga4-store]');
-        storeLinks.forEach(function (link) {
-            link.addEventListener('click', function (event) {
-                event.preventDefault();
-                var store = link.getAttribute('data-ga4-store');
-                var destinationUrl = link.href;
-                var proceeded = false;
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        var link = target.closest('a[data-ga4-store], a[data-ga4-action="whatsapp_followup"]');
+        if (!link) return;
 
-                function proceedToStore() {
-                    if (proceeded) return;
-                    proceeded = true;
-                    window.location.assign(destinationUrl);
-                }
-
-                sendGA4Event('store_click', {
-                    destination_store: store,
-                    link_url: destinationUrl
-                }, proceedToStore);
-
-                // Safety fallback: never leave the user stuck on the landing page.
-                window.setTimeout(proceedToStore, 1200);
+        if (link.matches('a[data-ga4-action="whatsapp_followup"]')) {
+            trackEvent('whatsapp_followup_click', {
+                destination: 'whatsapp',
+                link_url: link.href,
+                link_text: (link.innerText || '').trim()
             });
-        });
-
-        var whatsappLink = document.querySelector('a[data-ga4-action="whatsapp_followup"]');
-        if (whatsappLink) {
-            whatsappLink.addEventListener('click', function () {
-                // Keep the normal target=_blank WhatsApp behavior; beacon transports the event.
-                sendGA4Event('whatsapp_followup_click', {
-                    destination: 'whatsapp',
-                    link_url: whatsappLink.href
-                });
-            });
+            return; // target=_blank stays intact
         }
-    });
+
+        if (link.matches('a[data-ga4-store]')) {
+            event.preventDefault();
+            var store = link.getAttribute('data-ga4-store');
+            var destinationUrl = link.href;
+            var navigated = false;
+
+            function proceedToStore() {
+                if (navigated) return;
+                navigated = true;
+                window.location.assign(destinationUrl);
+            }
+
+            trackEvent('store_click', {
+                destination_store: store,
+                link_url: destinationUrl,
+                link_text: (link.innerText || '').trim()
+            }, proceedToStore);
+
+            // Fallback in case GA4 callback does not fire.
+            window.setTimeout(proceedToStore, 900);
+        }
+    }, true);
 })();
 </script>
 
